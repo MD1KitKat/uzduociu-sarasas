@@ -1,0 +1,68 @@
+uzduotys = []
+
+def rodyti_meniu():
+    print("MENIU")
+    print("1. Pridėti užduotį")
+    print("2. Rodyti užduotis")
+    print("3. Pažymėti užduotį kaip atlikta")
+    print("4. Ištrinti užduotį")
+    print("5. Išeiti")
+
+def prideti_uzduoti():
+    tekstas = input("Įveskite naujos užduoties pavadinimą: ")
+    uzduotis = {
+        "tekstas": tekstas,
+        "atlikta": False
+    }
+    uzduotys.append(uzduotis)
+    print("Užduotis pridėta.")
+
+def rodyti_uzduotis():
+    if len(uzduotys) == 0:
+        print("Užduočių nėra.")
+    else:
+        for i in range(len(uzduotys)):
+            statusas = "Atlikta" if uzduotys[i]["atlikta"] else "Neatlikta"
+            print(f"{i + 1}. {uzduotys[i]['tekstas']} - {statusas}")
+
+def pazymeti_atlikta():
+    rodyti_uzduotis()
+    try:
+        nr = int(input("Įveskite užduoties numerį: "))
+        if nr > 0 and nr <= len(uzduotys):
+            uzduotys[nr - 1]["atlikta"] = True
+            print("Užduotis pažymėta kaip atlikta.")
+        else:
+            print("Neteisingas numeris.")
+    except:
+        print("Reikia įvesti skaičių.")
+
+def istrinti_uzduoti():
+    rodyti_uzduotis()
+    try:
+        nr = int(input("Kurią užduotį ištrinti?: "))
+        if nr > 0 and nr <= len(uzduotys):
+            uzduotys.pop(nr - 1)
+            print("Užduotis ištrinta.")
+        else:
+            print("Neteisingas numeris.")
+    except:
+        print("Reikia įvesti skaičių.")
+
+while True:
+    rodyti_meniu()
+    pasirinkimas = input("Pasirinkite veiksmą: ")
+
+    if pasirinkimas == "1":
+        prideti_uzduoti()
+    elif pasirinkimas == "2":
+        rodyti_uzduotis()
+    elif pasirinkimas == "3":
+        pazymeti_atlikta()
+    elif pasirinkimas == "4":
+        istrinti_uzduoti()
+    elif pasirinkimas == "5":
+        print("Programa baigta.")
+        break
+    else:
+        print("Neteisingas pasirinkimas.")
